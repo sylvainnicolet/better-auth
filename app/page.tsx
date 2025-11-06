@@ -11,6 +11,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function Home() {
   const { data: session, isPending } = authClient.useSession();
@@ -42,8 +44,11 @@ export default function Home() {
           {JSON.stringify(session, null, 2)}
         </pre>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="gap-2">
         <Logout></Logout>
+        <Button variant="outline" size="sm" asChild>
+          <Link href="/dashboard">Dashboard</Link>
+        </Button>
       </CardFooter>
     </Card>
   );
