@@ -2,6 +2,7 @@
 
 import { authClient } from "@/lib/auth-client";
 import LoginWithGitHub from "@/components/LoginWithGithub";
+import Logout from "@/components/Logout";
 import {
   Card,
   CardContent,
@@ -14,13 +15,13 @@ import {
 export default function Home() {
   const { data: session, isPending } = authClient.useSession();
 
-  if (isPending) return <p>Chargement…</p>;
+  if (isPending) return <p>Loading…</p>;
 
   if (!session) {
     return (
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Connexion</CardTitle>
+          <CardTitle>Login</CardTitle>
         </CardHeader>
         <CardFooter>
           <LoginWithGitHub />
@@ -32,15 +33,18 @@ export default function Home() {
   return (
     <Card className="w-full max-w-2xl">
       <CardHeader>
-        <CardTitle>Bienvenue, {session.user?.name || "utilisateur"} !</CardTitle>
-        <CardDescription>Vous êtes connecté avec succès.</CardDescription>
+        <CardTitle>Welcome, {session.user?.name || "utilisateur"} !</CardTitle>
+        <CardDescription>You are successfully logged in.</CardDescription>
       </CardHeader>
       <CardContent>
-        <p className="mb-4">Détails de votre session :</p>
+        <p className="mb-4">Your session data:</p>
         <pre className="bg-gray-100 p-4 rounded text-sm overflow-x-auto">
           {JSON.stringify(session, null, 2)}
         </pre>
       </CardContent>
+      <CardFooter>
+        <Logout></Logout>
+      </CardFooter>
     </Card>
   );
 }

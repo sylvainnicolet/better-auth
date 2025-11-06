@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 const authClient = createAuthClient();
 
 export default function LoginWithGitHub() {
-  const onClick = async () => {
+  const signIn = async () => {
     await authClient.signIn.social({
       provider: "github",
       callbackURL: "",
@@ -17,8 +17,8 @@ export default function LoginWithGitHub() {
   };
 
   return (
-    <Button variant="outline" size="sm" onClick={onClick}>
-      <IconBrandGithub /> Login with GitHub
+    <Button variant="outline" size="sm" onClick={signIn}>
+      <IconBrandGithub /> Sign in with GitHub
     </Button>
   );
 }
