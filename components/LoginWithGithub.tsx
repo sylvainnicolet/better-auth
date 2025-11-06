@@ -1,13 +1,17 @@
 "use client";
 
+import { IconBrandGithub } from "@tabler/icons-react";
+
+import { Button } from "@/components/ui/button";
+
 export default function LoginWithGitHub() {
   const onClick = async () => {
     console.log("Login with GitHub clicked");
   };
 
   return (
-    <button onClick={onClick} className="rounded-md border px-3 py-2 text-sm font-medium">
-      Login with GitHub
-    </button>
+    <Button variant="outline" size="sm" onClick={onClick}>
+      <IconBrandGithub /> Login with GitHub
+    </Button>
   );
 }
