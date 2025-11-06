@@ -1,12 +1,20 @@
 "use client";
 
+import { createAuthClient } from "better-auth/client";
 import { IconBrandGithub } from "@tabler/icons-react";
-
 import { Button } from "@/components/ui/button";
 
+const authClient = createAuthClient();
+
 export default function LoginWithGitHub() {
+  console.log(process.env.GITHUB_CLIENT_ID);
   const onClick = async () => {
-    console.log("Login with GitHub clicked");
+    await authClient.signIn.social({
+      provider: "github",
+      callbackURL: "/dashboard",
+      errorCallbackURL: "/error",
+      newUserCallbackURL: "/welcome",
+    });
   };
 
   return (
