@@ -1,16 +1,44 @@
+"use client";
+
+import { authClient } from "@/lib/auth-client";
 import LoginWithGitHub from "@/components/LoginWithGithub";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export default function Home() {
-  const session = null;
+  const { data: session, isPending } = authClient.useSession();
+
+  if (isPending) return <p>Chargement…</p>;
 
   if (!session) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center p-12">
-        <div className="w-full max-w-md rounded-lg p-8 shadow-lg bg-white border border-gray-200">
-          <h1 className="text-xl font-semibold mb-4">Connexion</h1>
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle>Connexion</CardTitle>
+        </CardHeader>
+        <CardFooter>
           <LoginWithGitHub />
-        </div>
-      </main>
+        </CardFooter>
+      </Card>
     );
   }
+
+  return (
+    <Card className="w-full max-w-md">
+      <CardHeader>
+        <CardTitle>Bienvenue, {session.user?.name || "utilisateur"} !</CardTitle>
+        <CardDescription>Vous êtes connecté avec succès.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <p className="mb-4">Détails de votre session :</p>
+        <pre className="bg-gray-100 p-4 rounded">{JSON.stringify(session, null, 2)}</pre>
+      </CardContent>
+    </Card>
+  );
 }
