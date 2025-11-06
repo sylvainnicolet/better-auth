@@ -7,13 +7,12 @@ import { Button } from "@/components/ui/button";
 const authClient = createAuthClient();
 
 export default function LoginWithGitHub() {
-  console.log(process.env.GITHUB_CLIENT_ID);
   const onClick = async () => {
     await authClient.signIn.social({
       provider: "github",
-      callbackURL: "/dashboard",
+      callbackURL: "",
       errorCallbackURL: "/error",
-      newUserCallbackURL: "/welcome",
+      newUserCallbackURL: "",
     });
   };
 

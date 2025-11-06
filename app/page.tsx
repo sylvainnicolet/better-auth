@@ -30,14 +30,16 @@ export default function Home() {
   }
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-2xl">
       <CardHeader>
         <CardTitle>Bienvenue, {session.user?.name || "utilisateur"} !</CardTitle>
         <CardDescription>Vous êtes connecté avec succès.</CardDescription>
       </CardHeader>
       <CardContent>
         <p className="mb-4">Détails de votre session :</p>
-        <pre className="bg-gray-100 p-4 rounded">{JSON.stringify(session, null, 2)}</pre>
+        <pre className="bg-gray-100 p-4 rounded text-sm overflow-x-auto">
+          {JSON.stringify(session, null, 2)}
+        </pre>
       </CardContent>
     </Card>
   );
